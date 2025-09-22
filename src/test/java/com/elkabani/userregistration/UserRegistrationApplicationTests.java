@@ -10,4 +10,16 @@ class UserRegistrationApplicationTests {
     void contextLoads() {
     }
 
+    @Test
+    void testUserRegistration() {
+
+        // Add your test cases here
+    }
+
+    @Test
+    void testDuplicateRegistration(){
+
+    }
+
+
 }

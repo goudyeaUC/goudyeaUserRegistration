@@ -11,9 +11,9 @@ public class UserRegistrationApplication {
 
         ApplicationContext context = SpringApplication.run(UserRegistrationApplication.class, args);
         var userService = context.getBean(UserService.class);
-        userService.registerUser(new User(1L, "John Doe",  "jdoe@example.com", "password123"));
-        userService.registerUser(new User(2L, "Jane Smith",  "jsmith@example.com", "password456"));
-     //   userService.registerUser(new User(1L, "John Doe",  "jdoe@example.com", "password123"));
+        userService.registerUser(new User(3L, "Bruce Wayne",  "bwayne@example.com", "password123"));
+        userService.registerUser(new User(4L, "Tony Stark",  "tstark@example.com", "password456"));
+        userService.registerUser(new User(3L, "Bruce Wayne",  "bwayne@example.com", "password123"));
     }
 
 }
