@@ -6,17 +6,23 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 @Service("user")
-public class UserService {
+public class UserService  {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
-    @Autowired
-    private NotificationService notificationService;
+    public UserService(UserRepository userRepository, NotificationService notificationService) {
+        this.userRepository = userRepository;
+        this.notificationService = notificationService;
+    }
+
+
+
 
     public void registerUser(User user) {
+
         User checkUser=userRepository.findByEmail(user.getEmail());
-        if (checkUser != null)
+        if (checkUser == null)
         {userRepository.save(user);
         notificationService.send("User registered","goudyea@mail.uc.edu");}
         else
